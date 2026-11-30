@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fa" dir="rtl">
+<html lang="fa" dir="rtl" manifest="navigation.manifest">
 <head>
     <link rel="icon" type="image/png" href="pspulse.png">
     <meta charset="UTF-8">
@@ -233,14 +233,31 @@
             <p>نسخه فریم‌ور پلی‌استیشن ۴ خود را انتخاب کنید — کلید X</p>
         </div>
 
+        <p id="navigation-cache-status" style="color:var(--dim);direction:ltr;font-size:12px;margin:-8px 0 14px;text-align:right">[ ... ] checking offline menu cache</p>
+
         <nav class="cards">
+
+            <a class="row" href="1400/index.html">
+                <div class="card-top">
+                    <div class="card-icon">✨</div>
+                    <div class="card-ver">
+                        <span class="ver-range">14.00 — 14.02</span>
+                        <span class="ver-num">01</span>
+                    </div>
+                </div>
+                <div class="card-method">
+                    <span class="mdot"></span>
+                    <span class="method-label">روش: <b>Afterglow · GoldHEN</b></span>
+                </div>
+                <div class="card-btn">ورود به هاست →</div>
+            </a>
 
             <a class="row" href="1352/index.html">
                 <div class="card-top">
                     <div class="card-icon">🔧</div>
                     <div class="card-ver">
                         <span class="ver-range">13.02 — 13.52</span>
-                        <span class="ver-num">01</span>
+                        <span class="ver-num">02</span>
                     </div>
                 </div>
                 <div class="card-method">
@@ -255,7 +272,7 @@
                     <div class="card-icon">🔧</div>
                     <div class="card-ver">
                         <span class="ver-range">11.00 — 13.00</span>
-                        <span class="ver-num">02</span>
+                        <span class="ver-num">03</span>
                     </div>
                 </div>
                 <div class="card-method">
@@ -270,7 +287,7 @@
                     <div class="card-icon">🌀</div>
                     <div class="card-ver">
                         <span class="ver-range">6.00 — 11.02</span>
-                        <span class="ver-num">03</span>
+                        <span class="ver-num">04</span>
                     </div>
                 </div>
                 <div class="card-method">
@@ -285,7 +302,7 @@
                     <div class="card-icon">🌀</div>
                     <div class="card-ver">
                         <span class="ver-range">9.00 — 9.60</span>
-                        <span class="ver-num">04</span>
+                        <span class="ver-num">05</span>
                     </div>
                 </div>
                 <div class="card-method">
@@ -300,7 +317,7 @@
                     <div class="card-icon">🌀</div>
                     <div class="card-ver">
                         <span class="ver-range">7.00 — 8.52</span>
-                        <span class="ver-num">05</span>
+                        <span class="ver-num">06</span>
                     </div>
                 </div>
                 <div class="card-method">
@@ -315,7 +332,7 @@
                     <div class="card-icon">⚡</div>
                     <div class="card-ver">
                         <span class="ver-range">6.72</span>
-                        <span class="ver-num">06</span>
+                        <span class="ver-num">07</span>
                     </div>
                 </div>
                 <div class="card-method">
@@ -330,7 +347,7 @@
                     <div class="card-icon">⚡</div>
                     <div class="card-ver">
                         <span class="ver-range">5.05</span>
-                        <span class="ver-num">07</span>
+                        <span class="ver-num">08</span>
                     </div>
                 </div>
                 <div class="card-method">
@@ -366,6 +383,32 @@
             var first = document.querySelector('.row');
             if (first) first.focus();
         })();
+    </script>
+
+    <script>
+        (function () {
+            var label = document.getElementById('navigation-cache-status');
+            var cache = window.applicationCache;
+            function show(message) { label.textContent = message; }
+            if (!cache) { show('[ -- ] offline menu cache unavailable'); return; }
+            function ready() { show('[ ok ] menu cached; open a host online to cache its resources'); }
+            cache.addEventListener('checking', function () { show('[ ... ] checking offline menu cache'); }, false);
+            cache.addEventListener('downloading', function () { show('[ ... ] downloading offline menu cache'); }, false);
+            cache.addEventListener('cached', ready, false);
+            cache.addEventListener('noupdate', ready, false);
+            cache.addEventListener('updateready', function () {
+                try { cache.swapCache(); } catch (error) {}
+                show('[ ok ] menu cache updated; reopen this page to use it');
+            }, false);
+            cache.addEventListener('error', function () {
+                if (cache.status === cache.IDLE || cache.status === cache.UPDATEREADY) {
+                    show('[ ok ] saved menu available; update could not be checked');
+                } else { show('[ ! ] menu cache installation failed'); }
+            }, false);
+            cache.addEventListener('obsolete', function () { show('[ ! ] menu cache removed; reconnect to reinstall'); }, false);
+            if (cache.status === cache.IDLE) ready();
+            else if (cache.status === cache.UPDATEREADY) show('[ ok ] menu update available; reopen this page');
+        }());
     </script>
 </body>
 </html>
